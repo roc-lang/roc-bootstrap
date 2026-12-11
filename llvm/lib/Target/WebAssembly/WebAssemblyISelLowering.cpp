@@ -3429,7 +3429,7 @@ static SDValue performSETCCCombine(SDNode *N,
   if (NumElts != 2 && NumElts != 4 && NumElts != 8 && NumElts != 16)
     return SDValue();
 
-  if (!cast<ConstantSDNode>(N->getOperand(1)))
+  if (!isa<ConstantSDNode>(N->getOperand(1)))
     return SDValue();
 
   auto &DAG = DCI.DAG;

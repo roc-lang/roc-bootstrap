@@ -31,13 +31,16 @@ For other versions, check the git tags of this repository.
 
 The Zig 0.17.0 bootstrap archive already carries the generic LLVM, Clang, LLD,
 and zlib packaging changes below. Roc retains four additional LLVM scaling
-patches and the Binaryen exclusions. Their upstream status and import checksum
+patches, one WebAssembly code generation backport, and the Binaryen
+exclusions. Their upstream status and import checksum
 are recorded in [llvm/ROC_PATCHES.md](llvm/ROC_PATCHES.md).
 
  * all: Deleted unused files.
  * LLVM: Skip sorted regmask positions outside live segments.
  * LLVM: Bound address insertion-point searches by both the block and use list.
  * LLVM: Clear and schedule only blocks touched by the current SLP tree.
+ * LLVM: Skip the WebAssembly mask-reduction combine when the compared value
+   is not a constant (backported from LLVM 23).
  * LLVM: Move the smaller call-site instruction range when splitting for inlining.
  * LLVM: Support .lib extension for static zstd.
  * LLVM: Don't pass -static when building executables.
