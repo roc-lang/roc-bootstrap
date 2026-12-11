@@ -14,8 +14,11 @@ repository = os.environ["GITHUB_REPOSITORY"]
 run_id = os.environ["GITHUB_RUN_ID"]
 print(f"""Dependencies for Zig 0.17.0: LLVM/Clang/LLD 22.1.8, Binaryen 130,
 zlib 1.3.1, and zstd 1.5.2. Every target uses the baseline CPU. This release
-adds x86_64 FreeBSD and OpenBSD; Roc's existing `zig-0.17.0` pins for the
-other targets remain valid.
+adds x86_64 FreeBSD and OpenBSD, and backports an LLVM WebAssembly code
+generation fix: comparing a SIMD comparison mask against a non-constant integer
+no longer crashes instruction selection (fixed upstream in LLVM 23). The fix
+changes LLVM in every archive, so Roc must update the URLs and Zig package
+hashes of all targets, not only the new ones.
 
 Built from [{revision}](https://github.com/{repository}/commit/{revision}) in
 [GitHub Actions](https://github.com/{repository}/actions/runs/{run_id}) using the
